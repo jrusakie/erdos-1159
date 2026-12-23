@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this research draft by the revision you use."
+title: "An adaptive construction of shallow blocking sets in finite projective planes"
+abstract: "A second-order bound for shallow blocking sets in arbitrary finite projective planes, with Lean proofs of selected lemmas and deterministic completion."
+authors:
+  - family-names: Rusakiewicz Serna
+    given-names: Juan
+    alias: jrusakie
+date-released: "2026-12-23"
+url: "https://github.com/jrusakie/erdos-1159"
+repository-code: "https://github.com/jrusakie/erdos-1159"

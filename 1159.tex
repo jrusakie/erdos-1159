@@ -1,0 +1,382 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,xcolor,fancyhdr,microtype,hyperref,enumitem}
+\definecolor{ink}{HTML}{172C3C}
+\definecolor{accent}{HTML}{04645D}
+\definecolor{dim}{HTML}{4B6070}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\setlist{itemsep=3pt,topsep=5pt,parsep=0pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dim}ERD\H OS PROBLEM \#\problemid}
+\fancyhead[R]{\small\sffamily\color{dim}\runningtitle}
+\fancyfoot[L]{\small\color{dim}J. Rusakiewicz Serna\enspace$\cdot$\enspace Research draft\enspace$\cdot$\enspace December 2026}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\topmatter}[2]{%
+\thispagestyle{fancy}
+\begin{flushleft}
+{\sffamily\bfseries\Large\color{ink}#1\par}
+\vspace{8pt}
+{\sffamily\color{accent}Juan Rusakiewicz Serna\quad\textnormal{\small with AI assistance, as described below}\par}
+\end{flushleft}
+\vspace{3pt}
+\noindent\textbf{Abstract.} #2\par\medskip}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\providecommand{\abs}[1]{\lvert#1\rvert}
+\providecommand{\set}[1]{\{#1\}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\newcommand{\problemid}{1159}
+\newcommand{\runningtitle}{SHALLOW BLOCKING SETS}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\OO}{O}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\pL}{\mathcal L}
+\newcommand{\ds}{\Delta}
+\hypersetup{pdftitle={An adaptive construction of shallow blocking sets in finite projective planes},pdfauthor={Juan Rusakiewicz Serna}}
+\begin{document}
+\topmatter{An adaptive construction of shallow blocking sets in finite projective planes}{We give a probabilistic construction in an arbitrary projective plane of order $q$. The maximum number of points on a line is at most $\lceil \e\log q-(\e+\tfrac12)\log\log q+200\rceil$ for sufficiently large $q$. The construction uses ratios of truncated exponential series to control large intersections. To finish the covering we sample groups of still uncovered lines through a point, decreasing the size of the groups as the process proceeds. We also estimate the number of sets obtainable with a bound on their size. The absolute-constant question in Erd\H os problem 1159 remains open.}
+
+\section{Statement and strategy}
+
+All logarithms are natural. Put $L=\log q$, $H=\log L$, and $N=q^2+q+1$.
+There are $N$ points and $N$ lines. Each point and each line has $q+1$ incidences. Distinct points determine a unique line, and distinct lines have exactly one common point. These are the only geometric assumptions.
+
+\begin{thm}\label{main}
+There is an absolute $q_0$ such that in every projective plane of order $q\ge q_0$ some set $V$ of at most $q(L-H+22)$ points satisfies
+\[
+  1\le |V\cap R|\le b:=\left\lceil \e L-(\e+\tfrac12)H+200\right\rceil
+  \qquad\text{for every line }R .
+\]
+In fact the number $B$ of such sets satisfies
+$\log B=qL^2-2qLH+O(qL)$ uniformly in the plane.
+\end{thm}
+
+Erd\H os \cite{E81} asked for a bound independent of $q$. Erd\H os, Silverman and Stein \cite[p.~255]{ESS} obtain $c\log q$ for every $c>2\e$ and sufficiently large $q$. A November 2026 manuscript \cite{Astra} gives $\lceil\e L-H/2+64\rceil$ for all orders by sampling, trimming and repair. The improvement here for sufficiently large orders is $\e H+O(1)$. The use of a potential for the last repairs has a precedent in that paper. Results using coordinates can be substantially stronger in special families, for instance the fixed odd characteristic bound of Boros \cite{Boros}. We make no assertion about the smallest order where our bound becomes useful.
+
+At sampling time $L-H+O(1)$ there would typically be order $qL$ empty lines. Also, for our $b$, a Poisson variable of that mean has probability of order $L/q$ at $b$. Simply excluding all points on full lines can therefore change the selection probabilities substantially. The first ingredient is a factor for each incident line whose expected loss is compensated by running down a clock specific to that line. To measure the rate on $R$ we omit the factor of $R$ itself. This is important when an entire line becomes unavailable in one step.
+
+The second ingredient is a way to use only $O(q)$ additional points to deal with the remaining $O(qL)$ empty lines. We count stars of $u$ empty lines through a common centre. We keep their weighted counts stable by retiring lines at a common rate and compensating for retirements. Decreasing $u$ over time keeps the contribution of any one centre small. A deterministic completion handles a small exceptional set.
+
+\section{Conventions and elementary bounds}\label{conventions}
+Write
+\[
+ \rho=10^{-6},\qquad \gamma=10^{-4},\qquad
+ t_0=L-H+20,\qquad T=t_0+2,\qquad \Delta=q^{-10}.
+\]
+Time is discrete, in steps $\Delta$. Round $t_0$ and the second duration $\gamma L$ down to this mesh, and take $T$ relative to the rounded $t_0$. Rates are conditional on the entire past. A choice of rate $r$ in one step has probability $r\Delta$. At most one centre is selected per step. The remaining probability gives no selection. All choices are finite, including any supplementary coins. We use $q^{o(1)}$ for harmless factors, usually powers of $L$. All estimates below hold for sufficiently large $q$ with absolute constants.
+
+Here are two useful facts for these discrete processes.
+\begin{enumerate}[label=(\roman*)]
+\item Suppose a scalar statistic has a change of size at most $q^{-0.95}$, conditional second moment at most $\Delta q^{-0.88}$, and absolute conditional mean change at most $\Delta q^{-0.85}$. Over at most $3L/\Delta$ steps it stays within $q^{-1/4}$ of its initial value except with probability at most $\exp(-L^9)$. The statement applies up to and including a stopping step by freezing thereafter. Indeed subtract conditional means and apply $\exp(v)\le1+v+v^2$ for $|v|\le1$ to the centred changes multiplied by $\pm q^{1/2}$. Iterating conditional expectations gives the exponential moment bound $\exp(3Lq^{0.12})$. Markov's inequality at $q^{-1/4}/2$ and a union bound over times prove the assertion.
+\item Suppose disjoint step outcomes have respective probabilities bounded by $c_i\Delta$, with deterministic bounds that may vary with time. For $\sum_i c_i\le O(q)$ their counts are dominated jointly by independent Poisson counts with rates $(1+q^{-3})c_i$. Indeed draw independent Poisson increments of those rates times $\Delta$. The probability of a single arrival of type $i$ and no others is at least $c_i\Delta$. Thin this outcome to the prescribed conditional probability, and complete the conditional experiment within its outcome class. Use fresh increments at each step. This works also for counts stopped at a random time.
+\end{enumerate}
+
+\section{Line factors}\label{factors}
+Let $P_k(z)=\sum_{r=0}^k z^r/r!$ for $k\ge0$, with $P_{-1}=0$. A line of current load $j$ has a clock $z\in[0,T]$ and factor
+\[
+ F_j(z)=\frac{P_{b-j-1}(z)}{P_{b-j}(z)}\quad (0\le j\le b),
+ \qquad f=F_0(T).
+\]
+In particular $F_b=0$. For $j<b$ set $d_j=1-F_{j+1}/F_j$, and put $d_b=0$.
+Then $1\ge F_j\ge F_{j+1}\ge0$. Indeed $zP_{k-1}\le kP_k$ by comparing terms, so the top term divided by $P_k$ decreases with $k$. Differentiation gives
+\begin{equation}\label{ode}
+ -(\log F_j)'=F_j-F_{j+1}=F_j d_j \qquad(j<b).
+\end{equation}
+The derivatives of $F_j$ and $d_j$ have absolute values at most $1$ and $2$ respectively, by this same identity and $F_{j+1}/F_j\le1$. Also
+\begin{equation}\label{tail}
+ 1-F_j\le 2\Prob(\Poi(z)\ge b-j),\quad
+ d_j\le 1-F_{j+1}\quad(j<b).
+\end{equation}
+For the first inequality either the tail is at least $1/2$ or the conditioning probability $\Prob(\Poi(z)\le b-j)$ is at least $1/2$.
+
+Stirling's formula and the ratio of successive masses give
+\begin{equation}\label{initial}
+ 1-f\le 10^{-12}L/q,\qquad f^{-(q+1)}\le q^\rho,\qquad
+ \Prob(\Poi(T+C)\ge b-D)=O_{C,D}(L/q)
+\end{equation}
+for fixed $C,D$. Indeed at the unrounded threshold
+$b\log(b/T)-b+T=L-\tfrac32 H+200-22(\e-1)+o(1)$.
+Rounding up can only decrease the upper tail. The factor $L^{-1/2}$ in the point mass matters here.
+
+A point is picked at most once. Let $j_K$ be the current load of $K$. Write $\cH$ for the lines monitored by the factors. Initially all lines are monitored, and all clocks equal $T$. For an unpicked point $x$ put
+\[
+ W_x=\prod_{K\in\cH:\,x\in K} \frac{F_{j_K}(z_K)}{f},\qquad
+ W_x^{-R}=\prod_{\substack{K\in\cH:\,x\in K\\ K\ne R}} \frac{F_{j_K}(z_K)}{f} .
+\]
+Both weights are zero at a picked point. A superscript $-R$ means omission, including when $R$ is full. Both weights are bounded by $q^\rho$. We always choose points with positive $W_x$. Write $\lambda_y$ for the total selection rate at $y$. For $K\in\cH$ arrange that
+\begin{equation}\label{rate}
+  \sum_{y\in K}\lambda_y=a_K F_{j_K}(z_K),\qquad
+  z_K\gets z_K-a_K\Delta .
+\end{equation}
+The definitions below specify $a_K$ by an omitted-factor sum even at a full line. Compute rates before the update and use the new clocks with the new loads.
+
+
+\section{Control of single steps}\label{steps}
+For brevity put $d_K=d_{j_K}(z_K)$ and
+$D(x)=\sum_{K\in\cH:\,x\in K}d_K$. The rate bounds used in this section are
+\begin{equation}\label{guards}
+  0\le a_K\le 2,\qquad
+  \max_y\lambda_y\le q^{-0.98},\qquad \sum_y\lambda_y\le 10q,\qquad
+  \max_x D(x)\le L^8 .
+\end{equation}
+The first three will follow from the definitions up to the stopping rules in each phase. We verify the last below.
+
+\paragraph{One point.}
+For a positive weight $W_x^{-R}$, write $\mathcal I$ for the factors present. Running down the clocks alone multiplies it by
+\[
+ 1+\Delta \sum_{K\in\mathcal I}a_K F_{j_K}d_K+O(q^2\Delta^2)
+\]
+by \eqref{ode} and the derivative bounds. A selection of $y\ne x$ then causes a proportional loss $d_K$ if the joining line $K=xy$ belongs to $\mathcal I$, with error $O(\Delta)$ from the clock change. Selection of $x$ causes total loss. Thus the loss per unit time at the old clocks is
+\begin{equation}\label{pivot}
+ \lambda_x+\sum_{K\in\mathcal I}(a_K F_{j_K}-\lambda_x)d_K.
+\end{equation}
+The relative conditional mean change is bounded in absolute value by
+$\Delta q^{-0.98+o(1)}+O(q^2\Delta^2)$.
+A zero weight stays zero. All these estimates apply to the weight with no factor omitted as well.
+
+\paragraph{Several points.}
+For distinct points $x_i$ on $R$ use the weights omitting $R$. At the old clocks let $l_i(y)\in[0,1]$ be the proportional jump loss just described. For $i\ne j$,
+\begin{equation}\label{cross}
+ \sum_y\lambda_y l_i(y)l_j(y)
+ \le \max_y\lambda_y\, (2+D(x_i)D(x_j)).
+\end{equation}
+Apart from the two centres, a pair of lines from the two pencils contributes at most once, since their only possible common line was omitted. The difference between $\sum l_i$ and $1-\prod(1-l_i)$ is nonnegative and at most $\sum_{i<j}l_i l_j$, by the first two inclusion-exclusion bounds. Hence any product of at most $O(L)$ such weights has the same relative drift estimate with $q^{o(1)}$ factors. The Taylor errors for the product are $O(q^{2+o(1)}\Delta^2)$, negligible throughout.
+
+\paragraph{A line sum.}
+For $Z_R=q^{-1}\sum_{x\in R}W_x^{-R}$ the absolute change from choosing $y$ at fixed clocks is at most
+$q^{-1+\rho}(1+D(y))$. Each monitored line through $y$ other than $R$ affects at most one point of $R$. The clock part is $O(q\Delta)Z_R$. In particular, as long as $Z_R\le 3$, the drift and moment hypotheses of Section~\ref{conventions}(i) hold. For the second moment use the square of the clock bound plus the square of the jump bound times $10q\Delta$, with a factor two. This argument will also apply to sums over stars.
+
+\section{The initial sample}\label{base}
+Up to time $t_0$ take $\lambda_x=W_x/q$, $a_R=Z_R/f$. Stop at the first state with $|a_R-1|>q^{-1/5}$ for some $R$ or $D(x)>L^8$ for some $x$. Until then the clocks are positive, their deviations from $T-t$ are at most $t_0q^{-1/5}$, and the total rate is at most $2q$ by summing \eqref{rate} and dividing by $q+1$. Here and below a check at a stopping time uses the estimates at the preceding state.
+
+\begin{lem}\label{pencil}
+The probability of stopping in this phase is at most $\exp(-L^6)$.
+\end{lem}
+\begin{proof}
+Initially $Z_R=(q+1)/q$. Section~\ref{steps} and the concentration bound give the assertion for the first stopping condition. Fix $x$ and count the picks other than $x$ on each line through $x$. These are disjoint outcomes. For $m\le t\le m+1$ with $m$ an integer, the loads up to the stopping time are bounded by $1+Y_K$ with independent Poisson variables of mean $m+1+o(1)$ by Section~\ref{conventions}(ii). For states in this interval up to stopping, $z_K\le T-m+1$. By \eqref{tail}, $D(x)$ is bounded by the sum of independent variables
+\[
+ \min\{1,2\Prob(\Poi(T-m+1)\ge b-2-Y_K\mid Y_K)\},
+\]
+where the extra Poisson variable is independent. The sum of their means is $O(L)$ by convolution and \eqref{initial}. For independent $[0,1]$ variables of total mean $M$, the chance their sum exceeds $v>M$ is at most $(\e M/v)^v$, by the exponential moment bound from convexity. Take $v=L^8$ and sum over all points and intervals.
+\end{proof}
+
+Set $p=\exp(-t_0)$ and $\nu=(q+1)p\sim\e^{-20}L$. Write $\cT$ for the lines empty at the end of the first phase. On exceptional paths freeze the state at stopping.
+
+\begin{lem}[Joint estimate]\label{joint}
+Fix $R$, at most $30L$ distinct $x_i\in R$ and a family $\mathcal J$ of $m\le 50L^2$ distinct lines, possibly including $R$. At time $t_0$,
+\[
+ \E\left[\ind_{\mathcal J\subseteq\cT}\prod_i W_{x_i}^{-R}\right]
+     = p^m(1+O(q^{-1/7})).
+\]
+An empty product is allowed.
+\end{lem}
+\begin{proof}
+As long as the statistic is positive before stopping, the rate at which a line of $\mathcal J$ is hit, counted once for the union, is $m+O(q^{-1/5+o(1)})$. Each such line has factor $F_0(z)=1+O(L/q)$, and each pair intersects at one point. For one of our centres and $J\in\mathcal J$, the sum of $\lambda_y l_i(y)$ over $y\in J$ is at most
+\[
+ (1+D(x_i))\max_y\lambda_y+2\sup_{0\le z\le T}d_0(z).
+\]
+Indeed a pencil line different from $J$ crosses it once, and $J$ itself if present has zero load. The supremum is $O(L/q)$ by \eqref{initial} and \eqref{tail}. This bounds the interaction of losing the indicator with losing weight. Using \eqref{cross} now shows that the conditional expectation of the statistic after a step is its current value times
+$1-m\Delta+O(\Delta q^{-1/5+o(1)})$. Zero is absorbing.
+On stopped paths the statistic is at most $q^{30\rho L}$. Iterating the two resulting expectation inequalities incurs a total additive error bounded by $\exp(-L^6+O(L^2+\log q))$ using Lemma~\ref{pencil}, even if we sum that error over all steps. This is negligible relative to $p^m\ge\exp(-O(L^3))$. The initial value is one, proving the estimate.
+\end{proof}
+
+\section{Stars at the transition}\label{stars}
+For a point $x$, let $\cT_x$ be its incident empty lines. Except with probability $o(1)$,
+\begin{equation}\label{maxT}
+ \max_x|\cT_x|\le L,\qquad |\cT|\le qL^2.
+\end{equation}
+For the first assertion use Lemma~\ref{joint} without centres, sum over all $\lceil L\rceil$-subsets of a pencil and use $N(\e\nu/\lceil L\rceil)^{\lceil L\rceil}=o(1)$. For the second use the first moment $Np(1+o(1))$.
+
+An unordered $u$-subset of $\cT_x$ is a star centred at $x$. In what follows $1\le u\le\lfloor\gamma L\rfloor$. Use the normalizations
+\[
+ M_u=\binom{q+1}{u}p^u,\qquad d(u)=u/\nu .
+\]
+For each $R$, sum $W_x^{-R}/(qM_u)$ over $x\in R$ and stars there \emph{excluding} $R$, to obtain $B_{R,u}$. For $R\in\cT$, sum instead over stars \emph{including} $R$, to obtain $I_{R,u}$. The single-centre summands are nonnegative. On \eqref{maxT} each centre contributes to either sum at most
+\begin{equation}\label{small}
+ q^{-1+\rho}(2L/\nu)^u\le q^{-0.995}.
+\end{equation}
+
+\begin{lem}\label{star_est}
+With probability $1-o(1)$, simultaneously in $R,u$,
+$B_{R,u}\le 2$ and $I_{R,u}\le 2d(u)$ where defined. Except for at most $q^{1-1/20}$ lines of $\cT$, we have $I_{R,u}\ge 0.8d(u)$ for every $u$.
+\end{lem}
+\begin{proof}
+For $B$ use ordinary expectations. For $I$ condition on $R\in\cT$. In either case let $X_x$ be the contribution at $x$ and $Z=\sum_{x\in R}X_x$. Write $a$ for the corresponding quantity
+\[
+ a_B=\frac{q+1}{q}\frac{\binom q u p^u}{M_u},\qquad
+ a_I=\frac{q+1}{q}\frac{\binom q{u-1}p^{u-1}}{M_u}
+     =\frac{q+1}{q}d(u).
+\]
+For $1\le k\le\lceil 20L\rceil$ the expectation of the sum of $\prod X_{x_i}$ over ordered distinct centres is $(1+O(q^{-1/7}))a^k$. Indeed the spokes off $R$ at different centres are distinct. Expand the products and apply Lemma~\ref{joint}, specifying $R$ once for the conditional version. Replacing the falling factorial $(q+1)_k$ by $(q+1)^k$ costs relative error $O(k^2/q)$.
+
+If each $X_x\le c$ and $Z\ge kc$, the distinct-centre sum is at least $(Z-kc)^k$, by sequential choice. Take $k=\lceil20L\rceil$ and use \eqref{small}. Even the thresholds $1.9$ and $1.9d(u)$ give upper failure probability $O(1.8^{-k})$ on \eqref{maxT} per test, which suffices for the union bound.
+
+For the conditional lower bound we also need the diagonal of the second moment. Put $v=u-1$. Two $v$-sets of off-line spokes at one centre, overlapping in $r$ lines, have conditional joint probability at most $2p^{2v-r}$ by Lemma~\ref{joint}. For the overlap $r$ of two independent uniform $v$-sets out of $q$,
+\[
+ \E p^{-r}=\sum_{j=0}^{v}(p^{-1}-1)^j\binom vj
+                 \frac{(v)_j}{(q)_j}
+ \le (1+v/(qp))^v .
+\]
+Consequently $\sum_x\E X_x^2/a_I^2\le
+ 2 q^{2\rho}(1+v/(qp))^v/(q+1)=O(q^{-0.99})$.
+The first two distinct-centre estimates give conditional variance $O(a_I^2q^{-1/7})$. Chebyshev's inequality at $0.85d(u)$, multiplication by $\Prob(R\in\cT)$ and summation over lines and sizes give $O(q^{1-1/7}L^2)$ expected exceptional lines. Markov's inequality proves the claim with room in the thresholds.
+\end{proof}
+
+
+\section{Adaptive covering}\label{adaptive}
+Remove all lines in $\cT$ from $\cH$ permanently. Call them targets. On \eqref{maxT} this changes each positive weight by a factor $1+O(L^2/q)$, since each factor removed is $1+O(L/q)$. We may take the bounds of Lemma~\ref{star_est} after this change by the margins in its proof. We start with the event consisting of those bounds, \eqref{maxT} and success of the first phase. A target is good if all its lower bounds hold, and exceptional otherwise. Let $\cG$ denote the good targets. Initially every target is active. Retirement means dropping a good target from the active list after it has been hit. A target that has been hit may remain active. Exceptional targets stay active throughout.
+
+Reset time to $s=0$ and run until $s_1=\gamma L$ rounded down. At a given time use size
+\[
+ u=u(s)=\max\{1,\lfloor\gamma L/(1+s)\rfloor\},\qquad
+ \ell_s=2\e^{-s}/d(u).
+\]
+Thus $u\ge\gamma L/(2(1+s))$ and
+\begin{equation}\label{budget}
+ \ell_s\le 4\nu(1+s)\e^{-s}/(\gamma L),\qquad
+ \sum_{s<s_1}\ell_s\Delta<10^{-3}.
+\end{equation}
+All sums over times use the indicated mesh.
+
+For a star $S$ of size $u$ at $x$ assign rate
+\begin{equation}\label{select}
+ \frac{\ell_s W_x}{qM_u}\,
+    \e^{s|S\cap\cG|}\ind_{\{S\text{ active}\}},
+\end{equation}
+where active means every member is active. A selection adds its centre to the set of points. To specify retirement, and to control the rates, maintain the following statistics for every size $v$ still to be used, including $u$. In both $B_{R,v}$ and $I_{R,v}$ use current $W_x^{-R}$ and multiply the original summands by
+\[
+ \e^{s|(S\setminus\{R\})\cap\cG|}\ind_{\{S\setminus\{R\}\text{ active}\}} .
+\]
+In particular $I$ ignores the retirement of its own line, even after that retirement. Also maintain $B_{R,0}=Z_R$ for every $R$ throughout. Drop a positive size after its last use. For every retained size the bound in \eqref{small} with the additional factor $\e^{sv}\le \exp(\gamma L+1)$ is at most $q^{-0.99}$, also for the full stars in \eqref{select} before multiplying by $\ell_s$.
+
+Use the stopping conditions
+\begin{equation}\label{stopping}
+ \begin{gathered}
+ B_{R,v}>3,\qquad B_{R,0}<0.7,\qquad
+ I_{R,v}>3d(v),\qquad I_{R,v}<0.6d(v)\quad(R\in\cG\text{ for the last test}),\\
+ D(x)>L^8,\qquad j_R\ge L\quad (R\in\cT\text{ for the load test}).
+ \end{gathered}
+\end{equation}
+Tests involving $I$ are only for targets and positive sizes. The initial values satisfy the tests with positive margins except possibly the pencil test, already controlled by the first phase.
+
+For a monitored line take $a_R=\ell_s B_{R,u}/f$, so \eqref{rate} holds. The clock expenditure is less than one by \eqref{budget}, and the clocks at transition are $2+o(1)$. For an active good target $R$, the total rate of choosing a star containing it is
+\[
+ r_R=\ell_s\e^s I_{R,u}\ge 1.2 .
+\]
+On choosing a star, retire each of its good members $R$ independently with probability $1/r_R$. Thus every active good target retires at rate exactly one. Two prescribed different targets can retire together only at their unique intersection.
+
+The total rate of hits on any target is at most
+$\ell_s(B_{R,u}+\e^s I_{R,u})\le 7$.
+The total rate of selections is at most $4q\ell_s$ for large $q$: each star is counted at each of the $q+1-u$ lines through its centre outside its spokes. For a monitored such line the actual weight is at most $1/f$ times the omitted weight. Summing the external bounds gives at most $3N\ell_s/((q+1-u)f)\le 4q\ell_s$. In particular \eqref{guards} and the step probabilities are valid until stopping.
+
+\begin{lem}\label{adaptok}
+The probability of stopping in the second phase on paths that start it tends to zero. At the end, with probability tending to one, at most $q^{1-\gamma/2}$ lines are empty. For any fixed integer $d$, every point belongs to at most $L^8$ lines of load greater than $b-d$ with probability tending to one.
+\end{lem}
+\begin{proof}
+First consider the pencil bound, without conditioning on a successful first phase. For each fixed point, use the domination in Section~\ref{conventions}(ii) over both phases, counting off-centre hits on all lines in the first phase and only on monitored lines in the second. After stopping take no further hits. The deterministic bounds are $1+q^{-1/5}$ and $3\ell_s/f$ respectively. The resulting independent Poisson means are at most $t_0+1$ for large $q$. As remaining clocks in the second phase are at most $3$, the proof of Lemma~\ref{pencil} gives the claimed pencil bound. It also bounds the number of monitored lines with $j_R>b-d$, using $\Prob(\Poi(t_0+1)>b-d-1)=O_d(L/q)$. Any target starts at zero and, up to stopping, its hits have rate at most $7$. Even a Poisson variable of mean $8\gamma L$ reaches $L$ with probability at most $(8\e\gamma)^L=o(q^{-2})$. This handles all unmonitored lines as well.
+
+We next show that each retained statistic moves by at most $q^{-1/4}$ from its starting value except with vanishing probability, uniformly over starting states satisfying the initial bounds. Consider a positive summand with centre $x$. Its weight component has the drift in Section~\ref{steps}. If $k$ good spokes other than $R$ are required active, disappearance by retirement has rate
+$k+O(k^2q^{-0.98})$ by the two-term union bound, since simultaneous retirements of two such spokes require the selection of $x$. The multiplier $\e^{k\Delta}$ cancels the first-order term. The simultaneous loss of the point weight and retirement of a specified spoke has rate weighted by proportional loss at most
+\[
+ (1+D(x))\max_y\lambda_y.
+\]
+Indeed the retiring spoke is unmonitored, so every line of the product meets it at just one point. Accounting separately for selection of $x$ gives the displayed bound. The relative mean change is therefore $O(\Delta q^{-0.98+o(1)})$ per summand, including the clock errors. Inactive summands remain zero. Adding these estimates gives absolute drift below the required bound since all the stopped statistics before a step are $O(1+\gamma L/\nu)$.
+
+Running the clocks and exponentials alone changes the statistic by $O(q\Delta)$ times its current value. Upon selection of $y$, the direct loss of weight costs at most $q^{-0.99}(1+D(y))$ up to a factor $1+o(1)$ and negligible clock errors, as for $Z_R$. Each of at most $u$ retiring lines other than $R$ affects at most one centre on $R$, costing at most $q^{-0.99}$ there. A retirement of $R$ has no effect on these statistics. Thus the absolute change is below $q^{-0.95}$, and the conditional second moment is at most $\Delta q^{-0.88}$ since the total selection probability is $O(q\Delta)$. Apply Section~\ref{conventions}(i) and a union bound. The minimum $d(v)$ is $1/\nu$, much larger than $q^{-1/4}$, so none of the mass tests causes a stop except with probability $o(1)$.
+
+Finally, conditional on the starting state, the probability for an initially good target to be active at the end \emph{and} for no stop to occur is at most $(1-\Delta)^{s_1/\Delta}\le\e^{-s_1}$. On \eqref{maxT} the expectation of the number of such targets is at most $qL^2\e^{-s_1}$. Add $q^{1-1/20}$ exceptional targets and apply Markov's inequality. Any line empty at the end must be among these targets.
+\end{proof}
+
+\section{Deterministic completion}\label{finish}
+The following finite lemma also works for families in which different lines meet in at most one point. Write $h_S(J)=|S\cap J|$.
+
+\begin{lem}\label{repair}
+Suppose $S$ has loads at most $b$ on $N$ lines, with at most $h$ lines empty. Each point lies on at most $w$ heavy lines, where heavy means $h_S(J)+d>b$. Suppose each empty line has at least $m+hw$ points lying on no line of load $b$. For positive integers $m,\tau,d$ assume
+\[
+ m\le N,\qquad 3h\tau\le m,\qquad 2N<\tau^d .
+\]
+Then at most $h$ points suffice to complete $S$ to a blocking set within cap $b$.
+\end{lem}
+\begin{proof}
+For the additional points $U$ use $\Phi=\sum_J\tau^{h_U(J)}$. After processing $i$ initially empty lines keep $m\Phi\le(m+3i\tau)N$, so $\Phi\le2N$. On a still empty line discard the points on heavy lines used by a previous addition. This costs at most $iw$ points by linearity. On any $m$ remaining eligible points the sum of the prices $\sum_{J\ni x}\tau^{h_U(J)}$ is at most $\Phi+m\le3N$ because the empty line contributes one per point. Choose the cheapest. Its addition increases $\Phi$ by at most $3\tau N/m$. Already hit lines can be skipped. At most one addition occurs on each heavy line, and full lines get none. All additional loads are less than $d$ by the strict threshold on the potential.
+\end{proof}
+
+Apply the lemma with $h=\lfloor q^{1-\gamma/2}\rfloor$, $m=\lfloor q^{1-\rho}/4\rfloor$,
+$w=\lceil L^8\rceil$, $\tau=\lfloor q^{\gamma/4}\rfloor$ and $d=\lceil 20/\gamma\rceil$.
+The inequalities hold for large $q$. On an empty line $R$ the omitted mass $B_{R,0}\ge0.7$ is supported on unpicked points free of full lines. Indeed $R$ is a target, all targets have load below $L$, and monitored full lines have zero factor. Each point contributes at most $q^{-1+\rho}$, so there are at least $0.7q^{1-\rho}>m+hw$ eligible points. This proves the incidence assertion of Theorem~\ref{main}.
+
+
+\section{Size and number of possible outputs}\label{count}
+We include the details because bounding each selection probability by its worst case would lose a fixed proportion in the leading term of the logarithm.
+
+Write $\delta=1-f$ and let $G=\sum_R(1-F_{j_R}(z_R))$ in phase one. Until stopping, uniformly in time with probability $1-o(1)$,
+\begin{equation}\label{G}
+ G=N\delta+O(q^{3/4}).
+\end{equation}
+In fact the clock drift of $F_j$ on a line is $a_RF_j(F_j-F_{j+1})$ per unit time and the jump drift is its negative by \eqref{rate}. The second derivatives of $F_j$ are uniformly bounded by \eqref{ode}. The full-line case has constant zero factor. The remaining error in conditional mean for $G$ is $O(N\Delta^2)$ per step. On choosing $y$, the jump in $G$ is at most $D(y)+O(q\Delta)$ since $F_j-F_{j+1}\le d_j$. Apply Section~\ref{conventions}(i) to $G/q$.
+
+The total first-phase rate equals $\sum_R a_RF_{j_R}/(q+1)$. By \eqref{G} it is $q+O(q^{4/5}+L)$, and the number $k$ of points picked in this phase satisfies
+\[
+ |k-qt_0|\le q^{9/10}
+\]
+with probability $1-o(1)$. To see this, subtract the cumulative conditional mean from the count, divide by $q$, and apply the same concentration bound. In phase two the integrated rate is at most $4q\cdot10^{-3}$, so, by the same argument, at most $q/2$ points are picked with probability tending to one. The final repairs use $o(q)$ points. Thus the size bound in the theorem holds on events of probability tending to one.
+
+For a successful first-phase trajectory satisfying the preceding bounds, let $W(y)$ be the weight immediately before picking $y$. We claim that
+\begin{equation}\label{entropy}
+ \sum_{\text{picks }y}\log W(y)\le O(qL).
+\end{equation}
+Along one line $R$ telescope $\log P_{b-j_R}(z_R)$. Its clock change per step is $-a_RF_{j_R}\Delta+O(\Delta^2)$, and the load change on a hit contributes $\log F_{j_R}(z_R)+O(\Delta)$ using the pre-step values by \eqref{ode}. Since $\log P_k(z)\le z$, $\log P_b(T)\ge T-O(L/q)$ and the clock decreases by $a_R\Delta$, summation over lines gives
+\[
+ \sum_{\text{picks }y}\log W(y)
+ \le O(qL)-\sum_{t<t_0}\Delta\sum_R a_R(1-F_{j_R})
+       - k(q+1)\log f .
+\]
+This estimate uses the clocks also on saturated lines, where $a_R$ continues to be defined by the omitted sum. The accumulated Taylor errors are $O(Nt_0\Delta+k(q+1)\Delta)$. By \eqref{G} and $|a_R-1|\le q^{-1/5}$ the double sum equals $t_0N\delta+o(qL)$. Also $-k(q+1)\log f=t_0N\delta+o(qL)$ by the bound on $k$ and $\delta=O(L/q)$. This proves \eqref{entropy}.
+
+Fix any possible final set $V$ of size at most $q(L-H+22)$. The event that such a successful trajectory can lead to $V$ requires all first-phase picks to be in $V$. Fixing the $k$ times and the ordered points fixes the first-phase trajectory. Its probability is bounded by $(\Delta/q)^k\exp(O(qL))$ on the event in question, since the nonselection probabilities are at most one. Taking the union over these choices costs at most
+\[
+ \binom{t_0/\Delta}{k}|V|^k(\Delta/q)^k\exp(O(qL))
+ \le \exp\{-qL^2+2qLH+O(qL)\}
+\]
+by $\binom nk\le(\e n/k)^k$ and $k=qt_0+O(q^{9/10})$. Summing over $k$ does not change this bound. A union bound over possible outputs proves the lower estimate for $B$. The upper estimate follows by counting all subsets of at most $\lfloor q(L-H+22)\rfloor$ points with the same binomial inequality. This completes the proof.
+
+\section{Scope and verification}
+The argument is asymptotic. It provides neither a constant cap nor an effective numerical crossover. The finite step size is for a proof of existence. The construction need not be computationally economical.
+
+The accompanying Lean project checks the line-factor derivative and cancellation identities, the incidence bounds for one and two pencils, the product drift identity with the correction at the pivot, bounds for products and ordered distinct-centre moments, the rooted normalization and thinning identities, and the full deterministic completion lemma. In the formalization the index of the factor is the number of remaining places $b-j$. The theorem \code{blocking\_of\_seed} obtains the set-theoretic conclusion from the explicit hypotheses of Lemma~\ref{repair}. The probabilistic construction of a seed, asymptotic estimates and counting argument are paper proofs. The repository lists the formal statements. No independent review of the entire argument is claimed.
+
+\paragraph{Provenance.}
+Juan Rusakiewicz Serna directed the project. OpenAI Codex (GPT-6 series) developed the mathematical argument, drafted the paper and wrote and tested the Lean code. The comparison with \cite{Astra} uses its publicly posted manuscript. Its proof employs a different sampling and deletion argument.
+
+\begin{thebibliography}{9}
+\bibitem{E81} P.~Erd\H os, On the combinatorial problems which I would most like to see solved, \emph{Combinatorica} \textbf{1} (1981), 25--42.
+\href{https://doi.org/10.1007/BF02579174}{DOI}. See also \href{https://www.erdosproblems.com/1159}{T.~Bloom, Erd\H os problem 1159}.
+\bibitem{ESS} P.~Erd\H os, R.~Silverman and A.~Stein, Intersection properties of families containing sets of nearly the same size, \emph{Ars Combin.} \textbf{15} (1983), 247--259. \href{https://www.renyi.hu/~p_erdos/1983-07.pdf}{Author's archive}.
+\bibitem{Astra} GPT-6.2 Astra (byline of the manuscript), \emph{A universal bound for shallow blocking sets in finite projective planes}, 2026, Theorems 1.1 and 1.2. \href{https://github.com/Heinz1729/erdos1159-shallow-blocking/blob/136907eb62ee5a6459ef9aad180c9b623e67cde0/papers/submission/shallow-blocking.tex}{Heinz1729, revision 136907e}.
+\bibitem{Boros} E.~Boros, $\mathrm{PG}(2,p^s)$, $p>2$, has property $B(p+2)$, \emph{Ars Combin.} \textbf{25} (1988), 111--113.
+\end{thebibliography}
+\end{document}
